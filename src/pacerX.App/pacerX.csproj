@@ -1,0 +1,22 @@
+<!-- C:\Users\yusuf\.gemini\antigravity\scratch\pacerX\src\pacerX.App\pacerX.csproj -->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>pacerX</AssemblyName>
+    <RootNamespace>PacerX</RootNamespace>
+    <ApplicationIcon>Assets\pacerX.ico</ApplicationIcon>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Version>1.0.0</Version>
+    <Product>pacerX</Product>
+    <Description>High-precision presentation-edge frame pacing utility</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\pacerX_256.png" />
+    <Resource Include="Assets\pacerX.ico" />
+  </ItemGroup>
+</Project>

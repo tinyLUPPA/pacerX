@@ -1,0 +1,10 @@
+# Build outputs & IDE caches
+**/bin/
+**/obj/
+.vs/
+*.pdb
+*.lib
+*.exp
+*.user
+*.suo
+dist/

@@ -1,0 +1,76 @@
+<!-- C:\Users\yusuf\.gemini\antigravity\scratch\pacerX\src\pacerX.App\OverlayWindow.xaml -->
+<Window x:Class="PacerX.OverlayWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:PacerX.Controls"
+        Title="pacerX Overlay"
+        Width="310" SizeToContent="Height"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Topmost="True"
+        ShowInTaskbar="False"
+        ShowActivated="False"
+        ResizeMode="NoResize"
+        MouseLeftButtonDown="Overlay_MouseLeftButtonDown">
+
+    <Border x:Name="RootCard" Background="#111317" BorderBrush="#262B33" BorderThickness="1" CornerRadius="6" Padding="10,8">
+        <StackPanel>
+            <!-- Row 1: App identity + Attached target + Cap badge -->
+            <Grid Margin="0,0,0,6">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Image Source="Assets/pacerX_256.png" Width="14" Height="14" RenderOptions.BitmapScalingMode="HighQuality" Margin="0,0,6,0"/>
+                    <TextBlock Text="pacerX" FontSize="11.5" FontWeight="SemiBold" Foreground="#F3F4F6"/>
+                </StackPanel>
+
+                <TextBlock x:Name="TxtOvTarget" Grid.Column="1" Text="Idle" FontSize="11" Foreground="#9CA3AF"
+                           Margin="8,0" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+
+                <Border x:Name="CapBadge" Grid.Column="2" Background="#14222E" BorderBrush="#2A3A4A" BorderThickness="1"
+                        CornerRadius="3" Padding="6,1" VerticalAlignment="Center">
+                    <TextBlock x:Name="TxtOvCap" Text="60 FPS" FontSize="10.5" FontFamily="Consolas" FontWeight="SemiBold" Foreground="#0EA5E9"/>
+                </Border>
+            </Grid>
+
+            <!-- Row 2: Telemetry values -->
+            <Grid Margin="0,0,0,6">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="FPS" FontSize="9.5" FontWeight="SemiBold" Foreground="#6B7280"/>
+                    <TextBlock x:Name="TxtOvFps" Text="--" FontSize="14.5" FontWeight="SemiBold" FontFamily="Consolas" Foreground="#F3F4F6"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1">
+                    <TextBlock Text="1% LOW" FontSize="9.5" FontWeight="SemiBold" Foreground="#6B7280"/>
+                    <TextBlock x:Name="TxtOvOnePct" Text="--" FontSize="14.5" FontWeight="SemiBold" FontFamily="Consolas" Foreground="#9CA3AF"/>
+                </StackPanel>
+                <StackPanel Grid.Column="2">
+                    <TextBlock Text="FRAME" FontSize="9.5" FontWeight="SemiBold" Foreground="#6B7280"/>
+                    <TextBlock x:Name="TxtOvFt" Text="--" FontSize="14.5" FontWeight="SemiBold" FontFamily="Consolas" Foreground="#F3F4F6"/>
+                </StackPanel>
+                <StackPanel Grid.Column="3">
+                    <TextBlock Text="JITTER" FontSize="9.5" FontWeight="SemiBold" Foreground="#6B7280"/>
+                    <TextBlock x:Name="TxtOvJitter" Text="--" FontSize="14.5" FontWeight="SemiBold" FontFamily="Consolas" Foreground="#0EA5E9"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- Row 3: Live Sparkline -->
+            <controls:OverlaySparklineControl x:Name="Sparkline" Height="30"/>
+
+            <!-- Row 4: Drag hint shown only when click-through is disabled (interactive placement mode) -->
+            <TextBlock x:Name="TxtDragHint" Text="Drag overlay to position · Shift+P+X to toggle"
+                       FontSize="10" Foreground="#6B7280" Margin="0,5,0,0" Visibility="Collapsed"/>
+        </StackPanel>
+    </Border>
+</Window>
